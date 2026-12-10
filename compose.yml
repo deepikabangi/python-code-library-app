@@ -1,4 +1,4 @@
----
+
 services:
   db:
     image: deepikabangi/pyapp:db-image
@@ -19,7 +19,6 @@ services:
       - mynetwork
     depends_on:
       - db
-    
 
   book_service:
     image: deepikabangi/pyapp:book-image
@@ -31,6 +30,7 @@ services:
       - mynetwork
     depends_on:
       - db
+
   borrow_service:
     image: deepikabangi/pyapp:borrow-image
     deploy:
@@ -58,3 +58,4 @@ services:
 networks:
   mynetwork:
     driver: overlay
+    attachable: true
